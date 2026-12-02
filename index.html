@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测测你的灵魂对应哪位中国历史人物</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="homepage" class="page active">
+        <div class="container">
+            <div class="title-box">
+                <h1 class="main-title">测测你的灵魂</h1>
+                <h2 class="sub-title">对应哪位中国历史人物</h2>
+                <div class="seal">测</div>
+            </div>
+            <p class="intro-text">
+                40道题 · 5分钟<br>
+                从日常习惯到处事方式<br>
+                揭开藏在你灵魂深处的古人身影
+            </p>
+            <button class="btn-primary" onclick="startTest()">开始测试</button>
+            <div class="decoration-line"></div>
+        </div>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="questionpage" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <span class="progress-text" id="progressText">1/40</span>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-number" id="questionNumber">第1题</div>
+                <h3 class="question-text" id="questionText"></h3>
+                <div class="options" id="options"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()">上一题</button>
+                <button class="btn-secondary" id="nextBtn" onclick="nextQuestion()" disabled>下一题</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="resultpage" class="page">
+        <div class="container">
+            <div class="result-card">
+                <div class="result-header">
+                    <h2 class="result-title">你的灵魂人物是</h2>
+                    <h1 class="result-name" id="resultName"></h1>
+                    <p class="result-tagline" id="resultTagline"></p>
+                </div>
+
+                <div class="result-section">
+                    <h3 class="section-title">性格特质</h3>
+                    <p class="section-content" id="resultTraits"></p>
+                </div>
+
+                <div class="result-section">
+                    <h3 class="section-title">匹配理由</h3>
+                    <p class="section-content" id="resultReason"></p>
+                </div>
+
+                <div class="result-section">
+                    <h3 class="section-title">隐藏优势</h3>
+                    <p class="section-content" id="resultAdvantage"></p>
+                </div>
+
+                <div class="result-section easter-egg">
+                    <h3 class="section-title">趣味彩蛋</h3>
+                    <p class="section-content" id="resultEaster"></p>
+                </div>
+
+                <div class="dimension-chart" id="dimensionChart"></div>
+
+                <button class="btn-primary" onclick="restartTest()">再测一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="results.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

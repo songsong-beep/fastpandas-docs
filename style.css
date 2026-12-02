@@ -1,0 +1,598 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-bg: #faf8f3;
+    --secondary-bg: #f5f0e8;
+    --accent-red: #c8333a;
+    --accent-gold: #d4a574;
+    --text-primary: #2c2416;
+    --text-secondary: #6b5d4f;
+    --border-color: #d8cfc0;
+    --shadow: rgba(44, 36, 22, 0.08);
+}
+
+body {
+    font-family: "PingFang SC", "Microsoft YaHei", "STHeiti", sans-serif;
+    background: linear-gradient(135deg, #faf8f3 0%, #f5f0e8 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+    animation: fadeIn 0.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    max-width: 680px;
+    width: 100%;
+}
+
+/* 首页样式 */
+.title-box {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.main-title {
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--accent-red);
+    margin-bottom: 10px;
+    letter-spacing: 8px;
+}
+
+.sub-title {
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: 4px;
+}
+
+.seal {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: var(--accent-red);
+    color: var(--primary-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(200, 51, 58, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.intro-text {
+    text-align: center;
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 2;
+    margin-bottom: 50px;
+}
+
+.decoration-line {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    margin: 40px auto 0;
+}
+
+/* 按钮样式 */
+.btn-primary, .btn-secondary {
+    padding: 16px 48px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: block;
+    margin: 0 auto;
+}
+
+.btn-primary {
+    background: var(--accent-red);
+    color: white;
+    box-shadow: 0 4px 16px rgba(200, 51, 58, 0.3);
+}
+
+.btn-primary:hover {
+    background: #af2c33;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(200, 51, 58, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--secondary-bg);
+    border-color: var(--accent-gold);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 进度条 */
+.progress-bar {
+    background: white;
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+    transition: width 0.4s ease;
+    border-radius: 4px;
+}
+
+.progress-text {
+    position: absolute;
+    top: 15px;
+    right: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* 题目区域 */
+.question-box {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px var(--shadow);
+    margin-bottom: 30px;
+}
+
+.question-number {
+    color: var(--accent-red);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.question-text {
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 30px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option {
+    background: var(--secondary-bg);
+    padding: 18px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 16px;
+}
+
+.option:hover {
+    background: white;
+    border-color: var(--accent-gold);
+    transform: translateX(8px);
+}
+
+.option.selected {
+    background: white;
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+/* 导航按钮 */
+.nav-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.nav-buttons .btn-secondary {
+    padding: 12px 32px;
+    margin: 0;
+}
+
+/* 结果页 */
+.result-card {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 48px var(--shadow);
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.result-title {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.result-name {
+    font-size: 48px;
+    color: var(--accent-red);
+    margin-bottom: 15px;
+    font-weight: 600;
+    letter-spacing: 6px;
+}
+
+.result-tagline {
+    font-size: 20px;
+    color: var(--text-primary);
+    font-style: italic;
+    font-weight: 500;
+}
+
+.result-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 18px;
+    color: var(--accent-red);
+    margin-bottom: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title::before {
+    content: "●";
+    font-size: 12px;
+}
+
+.section-content {
+    font-size: 16px;
+    color: var(--text-primary);
+    line-height: 1.8;
+    padding-left: 20px;
+}
+
+.easter-egg {
+    background: linear-gradient(135deg, #fff9f0 0%, #fff5e6 100%);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent-gold);
+}
+
+/* 维度图表 */
+.dimension-chart {
+    margin: 40px 0;
+    padding: 30px;
+    background: var(--secondary-bg);
+    border-radius: 12px;
+}
+
+.dimension-item {
+    margin-bottom: 20px;
+}
+
+.dimension-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.dimension-bar {
+    background: white;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.dimension-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-red));
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .page {
+        padding: 20px 15px;
+    }
+
+    .main-title {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+
+    .sub-title {
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
+
+    .seal {
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+        right: 10px;
+    }
+
+    .intro-text {
+        font-size: 16px;
+    }
+
+    .question-box {
+        padding: 30px 20px;
+    }
+
+    .question-text {
+        font-size: 18px;
+    }
+
+    .option {
+        padding: 15px 18px;
+        font-size: 15px;
+    }
+
+    .result-card {
+        padding: 35px 25px;
+    }
+
+    .result-name {
+        font-size: 36px;
+        letter-spacing: 4px;
+    }
+
+    .result-tagline {
+        font-size: 17px;
+    }
+
+    .nav-buttons {
+        flex-direction: column;
+    }
+
+    .nav-buttons .btn-secondary {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   背景装饰 - 历史人物卡通形象
+   ============================================ */
+
+/* 主背景装饰人物 */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+body::before {
+    width: 280px;
+    height: 280px;
+    top: 10%;
+    left: -40px;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3C!-- 诸葛亮形象 --%3E%3Ccircle cx="100" cy="40" r="25" fill="%23c8333a"/%3E%3Cellipse cx="100" cy="90" rx="35" ry="45" fill="%23c8333a"/%3E%3Cpath d="M 70 90 Q 50 120 60 150 L 80 180" stroke="%23c8333a" stroke-width="8" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 130 90 Q 150 120 140 150 L 120 180" stroke="%23c8333a" stroke-width="8" fill="none" stroke-linecap="round"/%3E%3Ccircle cx="90" cy="35" r="4" fill="%23fff"/%3E%3Ccircle cx="110" cy="35" r="4" fill="%23fff"/%3E%3Cpath d="M 85 50 Q 100 55 115 50" stroke="%23fff" stroke-width="2" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 60 60 Q 70 50 90 55" stroke="%23c8333a" stroke-width="6" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 140 60 Q 130 50 110 55" stroke="%23c8333a" stroke-width="6" fill="none" stroke-linecap="round"/%3E%3Cellipse cx="100" cy="25" rx="30" ry="8" fill="%23c8333a"/%3E%3C/svg%3E');
+    animation: float1 20s ease-in-out infinite;
+}
+
+body::after {
+    width: 240px;
+    height: 240px;
+    bottom: 10%;
+    right: -20px;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3C!-- 李白形象 --%3E%3Ccircle cx="100" cy="45" r="28" fill="%23d4a574"/%3E%3Crect x="70" y="80" width="60" height="70" rx="10" fill="%23d4a574"/%3E%3Cpath d="M 70 85 Q 50 110 55 145" stroke="%23d4a574" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 130 85 Q 150 110 145 145" stroke="%23d4a574" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 85 150 L 85 180" stroke="%23d4a574" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 115 150 L 115 180" stroke="%23d4a574" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Ccircle cx="88" cy="40" r="5" fill="%23fff"/%3E%3Ccircle cx="112" cy="40" r="5" fill="%23fff"/%3E%3Cpath d="M 90 55 Q 100 58 110 55" stroke="%23fff" stroke-width="3" fill="none"/%3E%3Cellipse cx="100" cy="28" rx="35" ry="10" fill="%23d4a574"/%3E%3Cpath d="M 65 30 Q 60 40 70 50" stroke="%23d4a574" stroke-width="4" fill="none"/%3E%3Cpath d="M 135 30 Q 140 40 130 50" stroke="%23d4a574" stroke-width="4" fill="none"/%3E%3C/svg%3E');
+    animation: float2 25s ease-in-out infinite;
+}
+
+@keyframes float1 {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+}
+
+@keyframes float2 {
+    0%, 100% {
+        transform: translateY(0) rotate(5deg);
+    }
+    50% {
+        transform: translateY(-40px) rotate(-5deg);
+    }
+}
+
+/* 页面特定装饰人物 */
+.page::before,
+.page::after {
+    content: '';
+    position: fixed;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 首页装饰 */
+#homepage::before {
+    width: 190px;
+    height: 190px;
+    top: 50%;
+    right: 5%;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3C!-- 关羽形象 --%3E%3Ccircle cx="100" cy="50" r="30" fill="%23c8333a"/%3E%3Cpath d="M 100 80 L 100 130" stroke="%23c8333a" stroke-width="12" stroke-linecap="round"/%3E%3Cpath d="M 100 90 Q 70 100 60 130" stroke="%23c8333a" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 100 90 Q 130 100 140 130" stroke="%23c8333a" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 100 130 L 85 170" stroke="%23c8333a" stroke-width="10" stroke-linecap="round"/%3E%3Cpath d="M 100 130 L 115 170" stroke="%23c8333a" stroke-width="10" stroke-linecap="round"/%3E%3Ccircle cx="90" cy="45" r="4" fill="%23fff"/%3E%3Ccircle cx="110" cy="45" r="4" fill="%23fff"/%3E%3Cpath d="M 70 35 Q 80 30 95 35" stroke="%23c8333a" stroke-width="5" fill="none"/%3E%3Cpath d="M 130 35 Q 120 30 105 35" stroke="%23c8333a" stroke-width="5" fill="none"/%3E%3Cpath d="M 85 60 L 95 65 L 90 70" fill="%23c8333a"/%3E%3C/svg%3E');
+    animation: float3 18s ease-in-out infinite;
+}
+
+#homepage::after {
+    width: 170px;
+    height: 170px;
+    bottom: 15%;
+    left: 8%;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3C!-- 苏轼形象 --%3E%3Ccircle cx="100" cy="45" r="27" fill="%23d4a574"/%3E%3Cellipse cx="100" cy="100" rx="40" ry="50" fill="%23d4a574"/%3E%3Cpath d="M 65 95 Q 45 115 50 145" stroke="%23d4a574" stroke-width="9" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 135 95 Q 155 115 150 145" stroke="%23d4a574" stroke-width="9" fill="none" stroke-linecap="round"/%3E%3Ccircle cx="88" cy="42" r="4" fill="%23fff"/%3E%3Ccircle cx="112" cy="42" r="4" fill="%23fff"/%3E%3Cpath d="M 88 55 Q 100 60 112 55" stroke="%23fff" stroke-width="2" fill="none"/%3E%3Crect x="80" y="28" width="40" height="8" rx="4" fill="%23d4a574"/%3E%3Cpath d="M 100 150 L 100 180" stroke="%23d4a574" stroke-width="12" stroke-linecap="round"/%3E%3Cellipse cx="100" cy="150" rx="30" ry="10" fill="%23d4a574"/%3E%3C/svg%3E');
+    animation: float4 22s ease-in-out infinite;
+}
+
+/* 答题页装饰 */
+#questionpage::before {
+    width: 210px;
+    height: 210px;
+    top: 20%;
+    left: 2%;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3C!-- 庄子形象 --%3E%3Ccircle cx="100" cy="50" r="32" fill="%23c8333a"/%3E%3Cpath d="M 100 82 Q 70 95 65 125 L 65 150" stroke="%23c8333a" stroke-width="11" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 100 82 Q 130 95 135 125 L 135 150" stroke="%23c8333a" stroke-width="11" fill="none" stroke-linecap="round"/%3E%3Cellipse cx="100" cy="95" rx="38" ry="25" fill="%23c8333a"/%3E%3Cpath d="M 65 150 L 55 180" stroke="%23c8333a" stroke-width="10" stroke-linecap="round"/%3E%3Cpath d="M 135 150 L 145 180" stroke="%23c8333a" stroke-width="10" stroke-linecap="round"/%3E%3Ccircle cx="88" cy="47" r="5" fill="%23fff"/%3E%3Ccircle cx="112" cy="47" r="5" fill="%23fff"/%3E%3Cellipse cx="100" cy="38" rx="40" ry="12" fill="%23c8333a"/%3E%3Cpath d="M 60 40 Q 50 50 55 60" stroke="%23c8333a" stroke-width="5" fill="none"/%3E%3Cpath d="M 140 40 Q 150 50 145 60" stroke="%23c8333a" stroke-width="5" fill="none"/%3E%3Cpath d="M 85 60 Q 100 65 115 60" stroke="%23fff" stroke-width="2" fill="none"/%3E%3C/svg%3E');
+    animation: float5 24s ease-in-out infinite;
+}
+
+#questionpage::after {
+    width: 180px;
+    height: 180px;
+    bottom: 8%;
+    right: 4%;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3C!-- 武则天形象 --%3E%3Ccircle cx="100" cy="48" r="26" fill="%23d4a574"/%3E%3Crect x="78" y="80" width="44" height="65" rx="8" fill="%23d4a574"/%3E%3Cpath d="M 78 85 Q 58 110 63 140" stroke="%23d4a574" stroke-width="9" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 122 85 Q 142 110 137 140" stroke="%23d4a574" stroke-width="9" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 88 145 L 83 175" stroke="%23d4a574" stroke-width="10" stroke-linecap="round"/%3E%3Cpath d="M 112 145 L 117 175" stroke="%23d4a574" stroke-width="10" stroke-linecap="round"/%3E%3Ccircle cx="90" cy="45" r="4" fill="%23fff"/%3E%3Ccircle cx="110" cy="45" r="4" fill="%23fff"/%3E%3Cpath d="M 90 56 Q 100 60 110 56" stroke="%23fff" stroke-width="2" fill="none"/%3E%3Cpath d="M 70 32 L 85 28 L 85 36 Z" fill="%23d4a574"/%3E%3Cpath d="M 130 32 L 115 28 L 115 36 Z" fill="%23d4a574"/%3E%3Cellipse cx="100" cy="30" rx="38" ry="8" fill="%23d4a574"/%3E%3C/svg%3E');
+    animation: float6 19s ease-in-out infinite;
+}
+
+/* 结果页装饰 */
+#resultpage::before {
+    width: 230px;
+    height: 230px;
+    top: 5%;
+    right: 3%;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3C!-- 王阳明形象 --%3E%3Ccircle cx="100" cy="48" r="30" fill="%23c8333a"/%3E%3Crect x="75" y="85" width="50" height="60" rx="8" fill="%23c8333a"/%3E%3Cpath d="M 75 90 Q 55 115 60 145" stroke="%23c8333a" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 125 90 Q 145 115 140 145" stroke="%23c8333a" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 85 145 L 80 175" stroke="%23c8333a" stroke-width="11" stroke-linecap="round"/%3E%3Cpath d="M 115 145 L 120 175" stroke="%23c8333a" stroke-width="11" stroke-linecap="round"/%3E%3Ccircle cx="88" cy="45" r="5" fill="%23fff"/%3E%3Ccircle cx="112" cy="45" r="5" fill="%23fff"/%3E%3Cpath d="M 88 58 Q 100 62 112 58" stroke="%23fff" stroke-width="3" fill="none"/%3E%3Cpath d="M 75 32 Q 85 28 95 32" stroke="%23c8333a" stroke-width="4" fill="none"/%3E%3Cpath d="M 125 32 Q 115 28 105 32" stroke="%23c8333a" stroke-width="4" fill="none"/%3E%3C/svg%3E');
+    animation: float3 20s ease-in-out infinite;
+}
+
+#resultpage::after {
+    width: 200px;
+    height: 200px;
+    bottom: 12%;
+    left: 5%;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3C!-- 陶渊明形象 --%3E%3Ccircle cx="100" cy="50" r="28" fill="%23d4a574"/%3E%3Cellipse cx="100" cy="105" rx="42" ry="48" fill="%23d4a574"/%3E%3Cpath d="M 65 100 Q 48 120 52 148" stroke="%23d4a574" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Cpath d="M 135 100 Q 152 120 148 148" stroke="%23d4a574" stroke-width="10" fill="none" stroke-linecap="round"/%3E%3Ccircle cx="90" cy="47" r="5" fill="%23fff"/%3E%3Ccircle cx="110" cy="47" r="5" fill="%23fff"/%3E%3Cpath d="M 88 60 Q 100 64 112 60" stroke="%23fff" stroke-width="2" fill="none"/%3E%3Cpath d="M 100 153 L 100 180" stroke="%23d4a574" stroke-width="13" stroke-linecap="round"/%3E%3Cellipse cx="100" cy="35" rx="35" ry="10" fill="%23d4a574"/%3E%3Cpath d="M 68 38 Q 60 48 68 56" stroke="%23d4a574" stroke-width="4" fill="none"/%3E%3Cpath d="M 132 38 Q 140 48 132 56" stroke="%23d4a574" stroke-width="4" fill="none"/%3E%3C/svg%3E');
+    animation: float4 23s ease-in-out infinite;
+}
+
+@keyframes float3 {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-25px) translateX(10px); }
+}
+
+@keyframes float4 {
+    0%, 100% { transform: translateY(0) translateX(0) rotate(3deg); }
+    50% { transform: translateY(-35px) translateX(-10px) rotate(-3deg); }
+}
+
+@keyframes float5 {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-30px) rotate(3deg); }
+}
+
+@keyframes float6 {
+    0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+    50% { transform: translateY(-40px) translateX(-15px) scale(1.05); }
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+    body::before,
+    body::after,
+    .page::before,
+    .page::after {
+        opacity: 0.025;
+    }
+    
+    body::before {
+        width: 180px;
+        height: 180px;
+        left: -60px;
+    }
+    
+    body::after {
+        width: 160px;
+        height: 160px;
+        right: -40px;
+    }
+    
+    #homepage::before,
+    #questionpage::before,
+    #resultpage::before {
+        width: 130px;
+        height: 130px;
+    }
+    
+    #homepage::after,
+    #questionpage::after,
+    #resultpage::after {
+        width: 120px;
+        height: 120px;
+    }
+}
